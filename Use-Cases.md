@@ -33,3 +33,23 @@ Most pedig lássuk a különböző *use case*-eket mind a két felhasználótíp
     - ####Feladat beadása
 
         A tanuló tud beadni egy megoldást a kiírt feladatra. Ekkor folyamatában látja, hogy éppen hanyadik a feldolgozási sorban, majd pedig ha rá került a sor, akkor figyelemmel követheti, hogy éppen melyik részfolyamat zajlik, és ezen hogyan szerepel a megoldása.
+
+- ###Tanár
+
+    - ####Kurzusok és kiírt feladatok listázása
+
+        A tanár felhasználónak is tudnia kell listázni a hozzá tartozó kurzusokat, és a rajta kiírt feladatokat, azonban számára más információk a lényegesek, mint a tanuló esetében.
+
+    - ####Kurzushoz tanulók hozzárendelése
+
+        A tanár felhasználónak tudnia kell viszonylag kényelmesen tanulókat hozzárendelni az adott kurzushoz. Ez talán úgy megoldható, hogy egy neptun-kód listát (csv fájl, vagy hasonló) ad meg, és a megadott tanulók kerülnek hozzárendelésre. Amennyiben olyan neptun kódot is ad meg, amihez még nem tartozik felhasználó, abban az esetben ez létrehozásra kerül.
+
+    - ####Újabb feladat kiírása
+
+        A tanár felhasználó ki tud írni újabb feladatot, itt megadja a leírást, a beadási határidőt, a teszt projektet, a beadandó fájlokat, és az elvárt kimenetet. Itt adhatja meg, hogy milyen mennyiségű memóriát használhat a program, mennyi idő alatt kell lefutnia. Az elvárt kimenet akár opcionális is lehet, ha a feladat teljesítésének feltétele csupán az időben lefutás.
+
+    - ####Kiírt feladat részletei
+
+        A tanár a kiírt feladat részleteinél listázva látja a tanulók utolsó beadásának eredményét (*Nem adott be*, *Beadott - rossz*, *Beadott - jó*). Ennek alapján tudja akár egy másik rendszerbe átvezetni az eredményeket.
+
+Ezeken a felhasználótípusokon kívül még szükség lesz egy adminisztrátor jellegű felhasználóra is. Ugyanis mint láttuk, a tanár felhasználók adminisztrációs feladatait megkönnyítendő a tanulói felhasználók automatikusan jönnek létre (így a tanulók felhasználónevei mindig a neptun kód). Azonban a tanár felhasználók és kurzusok létrehozását és ezek összerendelését egy speciális felhasználónak kell végeznie. Ez az egyedi *admin* felhasználó.
