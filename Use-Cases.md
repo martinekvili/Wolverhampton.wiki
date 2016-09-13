@@ -24,7 +24,7 @@ Most pedig lássuk a különböző *use case*-eket mind a két felhasználótíp
 
     - ####Kiírt feladat részletei
 
-        A tanuló egy kiírt feladatot megnyitva láthatja a feladat leírását, és egyéb adatait, majd pedig az általa addig benyújtott megoldások eredményeit (sikeres, sikertelen, mi a hiba oka, stb.).
+        A tanuló egy kiírt feladatot megnyitva láthatja a feladat leírását, beadási határidejét és egyéb adatait, majd pedig az általa addig benyújtott megoldások eredményeit (sikeres, sikertelen, mi a hiba oka, stb.).
 
     - ####Beadott megoldások részletei
 
@@ -32,7 +32,7 @@ Most pedig lássuk a különböző *use case*-eket mind a két felhasználótíp
 
     - ####Feladat beadása
 
-        A tanuló tud beadni egy megoldást a kiírt feladatra. Ekkor folyamatában látja, hogy éppen hanyadik a feldolgozási sorban, majd pedig ha rá került a sor, akkor figyelemmel követheti, hogy éppen melyik részfolyamat zajlik, és ezen hogyan szerepel a megoldása.
+        A tanuló tud beadni egy megoldást a kiírt feladatra, amennyiben annak még nem telt le a beadási határideje. Ekkor folyamatában látja, hogy éppen hanyadik a feldolgozási sorban, majd pedig ha rá került a sor, akkor figyelemmel követheti, hogy éppen melyik részfolyamat zajlik, és ezen hogyan szerepel a megoldása.
 
 - ###Tanár
 
@@ -52,4 +52,14 @@ Most pedig lássuk a különböző *use case*-eket mind a két felhasználótíp
 
         A tanár a kiírt feladat részleteinél listázva látja a tanulók utolsó beadásának eredményét (*Nem adott be*, *Beadott - rossz*, *Beadott - jó*). Ennek alapján tudja akár egy másik rendszerbe átvezetni az eredményeket.
 
-Ezeken a felhasználótípusokon kívül még szükség lesz egy adminisztrátor jellegű felhasználóra is. Ugyanis mint láttuk, a tanár felhasználók adminisztrációs feladatait megkönnyítendő a tanulói felhasználók automatikusan jönnek létre (így a tanulók felhasználónevei mindig a neptun kód). Azonban a tanár felhasználók és kurzusok létrehozását és ezek összerendelését egy speciális felhasználónak kell végeznie. Ez az egyedi *admin* felhasználó.
+-----------------------
+
+Végezetül pedig lássunk még két különlegesebb szerepű aktort a rendszerben.
+
+- ###Admin
+
+    Az előbbiekben felvázolt felhasználótípusokon kívül még szükség lesz egy adminisztrátor jellegű felhasználóra is. Ugyanis mint láttuk, a tanár felhasználók adminisztrációs feladatait megkönnyítendő a tanulói felhasználók automatikusan jönnek létre (így a tanulók felhasználónevei mindig a neptun kód). Azonban a tanár felhasználók és kurzusok létrehozását és ezek összerendelését egy speciális felhasználónak kell végeznie. Ez az egyedi *admin* felhasználó.
+
+- ###Automata aktor
+
+    Az előzőekkel ellentétben ez az aktor nem egy felhasználási módot testesít meg, hanem maga a szerver belső működéséhez szükséges. Ugyanis amikor egy diák elindít egy kiértékelési folyamatot, az nem azonnal indul el, hanem aszinkron módon, bekerül egy várakozási sorba. Az automata feladata, hogy a sorban következő feladatokat végrehajtsa, és közben értesítse az érdekelt felhasználó(ka)t az aktuális helyükről a várakozási sorban, és a kiértékelés állapotáról.
